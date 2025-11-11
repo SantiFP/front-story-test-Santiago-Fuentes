@@ -1,19 +1,36 @@
-# React + TypeScript + Vite
+# Campaign Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a simple React + TypeScript app to manage campaigns. You can add, delete, and view campaigns with their performance metrics.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🆕 Add new campaigns with name, start date, end date, clicks, cost, and revenue.
+- 🗑️ Delete campaigns you no longer need.
+- 💰 See calculated profit (revenue - cost) for each campaign.
+- 📊 Sort campaigns by name, start date, or profit.
+- 💾 Data is saved in localStorage, so it stays after refreshing the page.
+- 📱 Responsive and clean UI.
 
-## React Compiler
+## How to run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the repo:
 
-## Expanding the ESLint configuration
+git clone https://github.com/SantiFP/front-story-test-Santiago-Fuentes.git
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. Go into the project folder:
+
+cd front-story-test-Santiago-Fuentes
+
+3. Install dependencies:
+
+npm install
+
+4. Start the dev server:
+
+npm run dev
+
+5. Open your browser at the URL shown in the terminal (usually http://localhost:5173).
+
 
 ```js
 export default defineConfig([
