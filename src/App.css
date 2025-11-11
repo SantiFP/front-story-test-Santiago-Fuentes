@@ -1,0 +1,246 @@
+/* 🌐 Reset básico */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #ecf2f7 0%, #dde6ee 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* 📦 Contenedor principal */
+.app-container {
+  max-width: 960px;
+  margin: auto;
+}
+
+/* 🧭 Header */
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1e40af;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #475569;
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+}
+
+/* 🎚️ Controles */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* 🧾 Contenedores tipo card */
+.campaign-form,
+.campaign-table-container {
+  background: #ffffff;
+  padding: 24px;
+  margin-top: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transition: all 0.25s ease;
+}
+
+.campaign-form:hover,
+.campaign-table-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+
+/* ✏️ Inputs */
+.campaign-form label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #334155;
+}
+
+.campaign-form input {
+  display: block;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  width: 100%;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  background-color: #f9fafb;
+}
+
+.campaign-form input:focus {
+  border-color: #2563eb;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+/* 🔘 Botones generales */
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  opacity: 0.95;
+}
+
+button.delete-btn {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+}
+
+button.delete-btn:hover {
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  opacity: 0.95;
+}
+
+/* 🧭 Botones de sort (alineados a la izquierda) */
+.sort-buttons {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sort-buttons button {
+  background: #e2e8f0;
+  color: #1e3a8a;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: none;
+  transition: all 0.2s;
+}
+
+.sort-buttons button:hover {
+  background: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+/* 📊 Tabla */
+.campaign-table-container {
+  overflow-x: auto; /* scroll horizontal en móvil */
+}
+
+.campaign-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  min-width: 600px; /* evita que se achique demasiado */
+}
+
+.campaign-table th {
+  background: #f8fafc;
+  text-align: left;
+  padding: 12px;
+  border-bottom: 2px solid #e2e8f0;
+  color: #1e40af;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+  font-size: 1rem; /* mayor tamaño en general */
+}
+
+.campaign-table th:hover {
+  background: #eff6ff;
+}
+
+.campaign-table td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px;
+  vertical-align: middle;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+/* columnas numéricas centradas */
+.campaign-table th.short-col,
+.campaign-table td.short-col {
+  text-align: center;
+}
+
+.campaign-table tr:hover {
+  background: #f9fafb;
+}
+
+/* 💰 Profit */
+.profit-positive {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.profit-negative {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+/* 🕳️ Estado vacío */
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  font-style: italic;
+  padding: 20px 0;
+  font-size: 0.95rem;
+}
+
+/* 📱 Media queries para responsive */
+@media (max-width: 768px) {
+  .campaign-form,
+  .campaign-table-container {
+    padding: 16px;
+  }
+
+  .campaign-table th,
+  .campaign-table td {
+    padding: 10px;
+    font-size: 0.95rem; /* headers y celdas más legibles */
+  }
+
+  .sort-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .campaign-form button,
+  .sort-buttons button {
+    width: 100%;
+  }
+
+  .campaign-table th,
+  .campaign-table td {
+    white-space: nowrap;
+  }
+}
