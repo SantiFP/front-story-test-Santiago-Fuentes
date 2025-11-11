@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Campaign } from "../types";
 
 type Props = {
-  onAdd: (campaign: Campaign) => void;
+  onAdd: (campaign: Campaign) => void; // function to add a new campaign, passed from parent
 };
 
 export default function CampaignForm({ onAdd }: Props) {
@@ -23,6 +23,13 @@ export default function CampaignForm({ onAdd }: Props) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.startDate || !form.endDate) return;
+
+    // Extra validation: endDate cannot be before startDate
+    if (form.endDate < form.startDate) {
+      alert("End Date cannot be earlier than Start Date");
+      return;
+    }
+
     onAdd({
       ...form,
       id: crypto.randomUUID(),
@@ -30,6 +37,7 @@ export default function CampaignForm({ onAdd }: Props) {
       cost: Number(form.cost),
       revenue: Number(form.revenue),
     });
+
     setForm({
       name: "",
       startDate: "",
@@ -72,6 +80,7 @@ export default function CampaignForm({ onAdd }: Props) {
         value={form.endDate}
         onChange={handleChange}
         required
+        min={form.startDate || undefined} // endDate cannot be before startDate
       />
 
       <label htmlFor="clicks">Clicks</label>
@@ -114,4 +123,3 @@ export default function CampaignForm({ onAdd }: Props) {
     </form>
   );
 }
-
